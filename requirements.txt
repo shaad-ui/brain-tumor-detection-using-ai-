@@ -1,0 +1,7 @@
+torch==2.13.0
+torchvision==0.28.0
+Flask>=3.1,<4
+Pillow>=12,<13
+numpy>=1.26,<3
+scikit-learn>=1.7,<2
+waitress>=3.0.2,<4

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Tumor Detection | MRI Research</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Cpath d='M7 17h5l3-6 4 11 3-5h3' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style nonce="{{ g.nonce }}">
+:root{color-scheme:light;--ink:#121212;--muted:#56534f;--border:#d8d6d2;--paper:#ebebe9;--white:#fff;--display:"Arial Black","Segoe UI Black",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font:1rem/1.55 Arial,system-ui,sans-serif}
+[hidden]{display:none!important}
+.wrap{width:min(1500px,calc(100% - clamp(40px,8vw,144px)));margin-inline:auto}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #296ba9;outline-offset:4px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr;min-height:clamp(670px,96svh,1020px);background:#282623;color:var(--white)}
+.hero-image,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-image{object-fit:cover;object-position:center 50%}
+.hero::after{content:"";background:linear-gradient(180deg,#08090aa3 0%,#0b0c0d42 28%,#090a0b63 66%,#08090a7a 100%)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:25px}
+.wordmark{font:900 clamp(1.05rem,2vw,1.6rem)/1.15 var(--display);text-transform:uppercase;text-decoration:none}
+.masthead nav{display:flex;gap:clamp(16px,2.3vw,34px);font-weight:700}
+.masthead nav a{text-decoration:none}
+.masthead nav a:hover,.wordmark:hover{text-decoration:underline}
+.hero :focus-visible{outline-color:var(--white)}
+.hero-content{display:grid;justify-items:center;align-content:center;padding-block:54px 100px;text-align:center}
+h1,h2,h3,p{margin:0}
+h1,.about h2,.display-heading{font-family:var(--display);font-weight:900;line-height:1.02;text-transform:uppercase;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6vw,6rem);margin-bottom:16px;text-shadow:0 2px 18px #0006}
+.hero-content p{max-width:56ch;font-weight:700;text-shadow:0 1px 10px #000a}
+.pill{display:inline-grid;place-items:center;min-height:64px;min-width:206px;border-radius:999px;padding:12px 24px;font-size:.86rem;font-weight:800;text-transform:uppercase;text-decoration:none}
+.pill-light{margin-top:clamp(36px,7.5vh,88px);background:#ecebe8;color:#121212}
+.pill-light:hover{background:#fff}
+.about{background:var(--paper);padding-block:clamp(50px,7vw,104px)}
+.about-grid{display:grid;grid-template-columns:1.42fr 1fr 1fr;align-items:start;gap:clamp(28px,5vw,76px)}
+.about h2{font-size:clamp(2.2rem,4.6vw,4.6rem);margin:0}
+.about-copy{font-weight:600;max-width:36ch}
+.about-copy a{display:inline-block;margin-top:12px}
+.metric dl{margin:0}
+.metric dt{color:var(--muted);font-size:.83rem}
+.metric dd{margin:0;font-weight:730}
+.metric .primary{font:900 clamp(2.15rem,3.4vw,3.3rem)/1.13 var(--display);font-variant-numeric:tabular-nums}
+.metric .secondary{display:flex;flex-wrap:wrap;margin-top:.65rem;gap:.5rem 1.2rem}
+.metric .detail{color:var(--muted);font-size:.82rem;margin-top:.65rem}
+.research-image{width:100%;height:clamp(230px,45vw,660px);object-fit:cover;object-position:center 49%;background:#dedbd5}
+.workspace{padding-top:clamp(46px,7vw,100px);scroll-margin-top:24px}
+.display-heading{font-size:clamp(2.05rem,8vw,8.7rem);text-align:center;margin-bottom:clamp(30px,4.6vw,60px)}
+.notice{border-left:3px solid var(--ink);background:#f1f0ee;padding:12px 16px;color:#32312f;font-size:.9rem;margin-bottom:20px}
+.columns{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--border);padding:clamp(17px,2.5vw,32px)}
+h2{font-size:1.3rem;letter-spacing:-.025em;margin-bottom:3px}
+h3{font-size:1rem}
+.sub{color:var(--muted);font-size:.88rem}
+.drop-zone{display:grid;justify-items:center;gap:4px;text-align:center;background:#f6f5f3;border:1px dashed #77746f;padding:20px 12px;margin:17px 0 10px;cursor:pointer}
+.drop-zone:hover,.drop-zone.over{background:#e9e8e5;border-color:var(--ink)}
+.drop-zone strong{text-decoration:underline;text-underline-offset:.15em}
+.upload-icon{width:26px;height:26px}
+.file-input{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.file-input:focus-visible + .drop-zone{outline:3px solid #296ba9;outline-offset:3px}
+.preview{margin:0;background:#232323;display:grid;place-items:center;min-height:170px;padding:12px;color:#e2e0de;text-align:center;font-size:.88rem}
+.preview img{width:auto;height:auto;max-height:275px;object-fit:contain}
+.file-name{overflow-wrap:anywhere;margin-top:6px}
+.controls{display:grid;gap:12px;margin-top:14px}
+.option{display:flex;align-items:flex-start;gap:8px;font-size:.88rem;color:var(--muted)}
+.option input{accent-color:var(--ink);width:16px;height:16px;margin:4px 0 0}
+button{padding:11px 24px;border:0;border-radius:999px;background:var(--ink);color:var(--white);font:inherit;font-weight:800;font-size:.87rem;text-transform:uppercase;cursor:pointer;min-height:52px;justify-self:start;min-width:176px}
+button:hover:not(:disabled){background:#383838}
+button:disabled{background:#e9e8e5;color:#575451;cursor:default}
+.spinner{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .72s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+.error{color:#8e2824;background:#fff0ee;border-radius:9px;font-size:.89rem;padding:9px 12px;margin-top:10px}
+.empty{display:grid;place-items:center;text-align:center;border:1px dashed var(--border);color:var(--muted);margin-top:17px;min-height:186px;padding:18px;background:#f7f6f4}
+.prediction{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:15px;padding:12px;background:#f1f0ee}
+.badge{font-weight:750;font-size:.92rem;border-radius:20px;padding:4px 11px;background:#e4eaed;color:var(--ink)}
+.badge[data-class="glioma"]{background:#fbe3e5;color:#842634}
+.badge[data-class="meningioma"]{background:#eee5fb;color:#5b2f83}
+.badge[data-class="pituitary"]{background:#ffefce;color:#6b490e}
+.badge[data-class="notumor"]{background:#def3e9;color:#175745}
+.probabilities{list-style:none;padding:0;margin:14px 0 0}
+.probabilities li + li{margin-top:9px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:.86rem}
+progress{display:block;appearance:none;width:100%;height:7px;margin-top:4px;border:0;border-radius:20px;overflow:hidden;background:#e9e7e3;accent-color:var(--ink)}
+progress::-webkit-progress-bar{background:#e9e7e3}
+progress::-webkit-progress-value{background:#363636;border-radius:20px}
+progress::-moz-progress-bar{background:#363636;border-radius:20px}
+.note{background:#f1f0ee;padding:13px 14px;margin-top:17px;font-size:.9rem}
+.note h3{margin-bottom:3px}
+.figure{margin:16px 0 0}
+.figure img{width:min(100%,224px);height:auto;margin:.5rem 0;background:#232323}
+.gallery{padding-block:clamp(50px,7vw,100px);scroll-margin-top:24px}
+.gallery h2{font:900 clamp(1.35rem,3.1vw,2.8rem)/1.1 var(--display);text-transform:uppercase;margin-bottom:20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:1.06;object-fit:contain;background:#111}
+.gallery figcaption{margin-top:8px;font-weight:700}
+.gallery-credit{margin-top:16px}
+footer{border-top:1px solid var(--border);padding-block:32px}
+.footer-content{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+@media(max-width:900px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about h2{grid-column:1/-1}.about h2 br{display:none}}
+@media(max-width:640px){.hero{min-height:clamp(520px,86svh,720px)}.hero-image{object-position:27% center}.masthead{padding-block:21px}.masthead nav{font-size:.91rem}.hero-content{padding-block:35px 66px}.hero h1{font-size:clamp(1.6rem,8vw,3.2rem)}.pill{min-width:176px;min-height:57px}.about-grid,.columns{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <img class="hero-image" src="{{ url_for('static', filename='mri-hero.webp') }}" alt="" fetchpriority="high" width="1672" height="941">
+  <div class="wrap masthead">
+    <a class="wordmark" href="#top">MRI Research</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#workspace">Analyze</a>
+    </nav>
+  </div>
+  <div class="wrap hero-content">
+    <h1>Brain tumor<br>detection with AI</h1>
+    <p>Explore how a research model classifies a brain MRI slice.</p>
+    <a class="pill pill-light" href="#workspace">Explore now</a>
+  </div>
+</header>
+<main>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <h2 id="about-title">Brain MRI<br> research</h2>
+      <div class="about-copy">
+        <p>Upload a de-identified MRI slice to see scores for glioma, meningioma, pituitary tumor, and no tumor. An optional Grad-CAM overlay highlights regions that influenced the model’s score.</p>
+        <a href="#gallery">View example slices</a>
+      </div>
+    <section class="metric" aria-label="Model evaluation">
+      {% if evaluation and evaluation.get('accuracy') is not none %}
+      <dl>
+        <dt>Held-out test accuracy</dt>
+        <dd class="primary">{{ "%.1f"|format(evaluation.accuracy * 100) }}%</dd>
+      </dl>
+      <dl class="secondary">
+        <div><dt>Macro precision</dt><dd>{{ "%.1f"|format(evaluation.macro_precision * 100) }}%</dd></div>
+        <div><dt>Macro recall</dt><dd>{{ "%.1f"|format(evaluation.macro_recall * 100) }}%</dd></div>
+        <div><dt>Macro F1</dt><dd>{{ "%.1f"|format(evaluation.macro_f1 * 100) }}%</dd></div>
+      </dl>
+      <p class="detail">{{ evaluation.image_count }} test images · {{ evaluation.split_unit|capitalize }}-level split</p>
+      {% else %}
+      <dl><dt>Held-out test accuracy</dt><dd class="primary">Unavailable</dd></dl>
+      <p class="detail">{% if model_ready %}This checkpoint has no stored evaluation.{% else %}Load a trained checkpoint to display evaluation metrics.{% endif %}</p>
+      {% endif %}
+    </section>
+    </div>
+  </section>
+  <img class="research-image" src="{{ url_for('static', filename='mri-research.webp') }}" alt="" loading="lazy" width="1672" height="941">
+  <section class="wrap workspace" id="workspace" aria-labelledby="workspace-title">
+  <h2 class="display-heading" id="workspace-title">Analyze a scan</h2>
+  <p class="notice"><strong>Research use only.</strong> Use de-identified slices. Consult a qualified radiologist for interpretation of a complete MRI study.</p>
+  <div class="columns">
+    <section class="panel" aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload MRI slice</h2>
+      <p class="sub" id="file-help">One JPG, JPEG, or PNG image up to 8 MiB.</p>
+      <form id="upload" method="post" enctype="multipart/form-data" action="{{ url_for('predict') }}" data-ready="{{ 'true' if model_ready else 'false' }}">
+        <input id="file" class="file-input" name="image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-describedby="file-help">
+        <label for="file" class="drop-zone" id="drop-zone">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Drag and drop a scan or <strong>browse files</strong></span>
+        </label>
+        <figure class="preview">
+          <span id="preview-placeholder">Scan preview</span>
+          <img id="preview" alt="Selected MRI slice" hidden>
+        </figure>
+        <p class="file-name sub" id="file-name" aria-live="polite"></p>
+        <div class="controls">
+          <label class="option"><input id="cam" type="checkbox"> Generate a Grad-CAM overlay</label>
+          <button id="analyze" type="submit" disabled><span class="spinner" id="spinner" hidden></span><span id="button-text">Analyze Scan</span></button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        {% if not model_ready %}<p class="error">Model unavailable. Train or place the checkpoint and restart the application.</p>{% endif %}
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title">Analysis results</h2>
+      <p class="sub">Single-slice classification</p>
+      <p class="empty" id="empty" role="status">Results will appear after you analyze an image.</p>
+      <div id="results" hidden>
+        <div class="prediction" aria-live="polite">
+          <span class="badge" id="badge"></span>
+          <strong id="confidence"></strong>
+        </div>
+        <ul class="probabilities" id="probabilities" aria-label="Model probabilities"></ul>
+        <div class="note">
+          <h3>Interpretation</h3>
+          <p id="interpretation"></p>
+          <p class="sub">Model probabilities are uncalibrated.</p>
+        </div>
+        <figure class="figure" id="overlay" hidden>
+          <h3>Grad-CAM overlay</h3>
+          <img id="heatmap" alt="Warm overlay on the selected slice showing regions that raised the selected class score" hidden>
+          <figcaption class="sub" id="cam-note"></figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  </section>
+  <section class="wrap gallery" id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Example MRI slices</h2>
+    <div class="gallery-grid">
+      {% for key, label in [('glioma', 'Glioma'), ('meningioma', 'Meningioma'), ('pituitary', 'Pituitary tumor'), ('notumor', 'No tumor')] %}
+      <figure>
+        <img src="{{ url_for('static', filename='mri-' ~ key ~ '.webp') }}" alt="Brain MRI slice labeled {{ label|lower }} in the dataset" loading="lazy">
+        <figcaption>{{ label }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="sub gallery-credit">Example images from <a href="https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset">Masoud Nickparvar’s Brain Tumor MRI Dataset</a> (CC BY 4.0), resized for display.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-content">
+    <a class="wordmark" href="#top">MRI Research</a>
+    <a href="#about">Model evaluation</a>
+  </div>
+</footer>
+<script nonce="{{ g.nonce }}">
+"use strict";
+const find = (id) => document.getElementById(id);
+const form = find("upload");
+const input = find("file");
+const zone = find("drop-zone");
+const preview = find("preview");
+const errorBox = find("error");
+const results = find("results");
+const empty = find("empty");
+const button = find("analyze");
+const cam = find("cam");
+let currentFile = null;
+let previewUrl = null;
+let busy = false;
+const percent = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+
+function showError(message = "") {
+  errorBox.textContent = message;
+  errorBox.hidden = !message;
+}
+
+function resetResults(message = "Results will appear after you analyze an image.") {
+  results.hidden = true;
+  empty.hidden = false;
+  empty.textContent = message;
+  find("heatmap").removeAttribute("src");
+}
+
+function updateButton() {
+  button.disabled = busy || !currentFile || form.dataset.ready !== "true";
+  input.disabled = cam.disabled = busy;
+  find("spinner").hidden = !busy;
+  find("button-text").textContent = busy ? "Analyzing…" : "Analyze Scan";
+}
+
+function selectFile(files) {
+  if (busy || !files.length) return;
+  showError();
+  resetResults();
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  currentFile = null;
+  preview.removeAttribute("src");
+  preview.hidden = true;
+  find("preview-placeholder").hidden = false;
+  find("file-name").textContent = "";
+  const file = files[0];
+  if (files.length !== 1 || !/\.(jpe?g|png)$/i.test(file.name)) {
+    showError("Select one JPG, JPEG, or PNG image.");
+  } else if (!file.size || file.size > 8 * 1024 * 1024) {
+    showError("Select a nonempty image up to 8 MiB.");
+  } else {
+    currentFile = file;
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+    preview.hidden = false;
+    find("preview-placeholder").hidden = true;
+    find("file-name").textContent = file.name;
+  }
+  updateButton();
+}
+
+input.addEventListener("change", () => { selectFile(input.files); input.value = ""; });
+preview.addEventListener("error", () => {
+  if (!currentFile) return;
+  URL.revokeObjectURL(previewUrl);
+  previewUrl = currentFile = null;
+  preview.hidden = true;
+  preview.removeAttribute("src");
+  find("preview-placeholder").hidden = false;
+  find("file-name").textContent = "";
+  showError("This image could not be previewed. Select a readable JPG, JPEG, or PNG.");
+  updateButton();
+});
+window.addEventListener("dragover", (event) => event.preventDefault());
+window.addEventListener("drop", (event) => event.preventDefault());
+zone.addEventListener("dragover", (event) => {
+  if (!busy) zone.classList.add("over");
+});
+zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+zone.addEventListener("drop", (event) => {
+  zone.classList.remove("over");
+  selectFile(event.dataTransfer.files);
+});
+
+function renderResults(data) {
+  const badge = find("badge");
+  badge.textContent = data.predicted_class;
+  badge.dataset.class = data.class_id;
+  find("confidence").textContent = percent.format(data.confidence_pct) + "% model score";
+  find("interpretation").textContent = data.interpretation;
+  const list = find("probabilities");
+  list.replaceChildren();
+  for (const item of data.probabilities) {
+    const element = document.createElement("li");
+    const row = document.createElement("div");
+    row.className = "row";
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    const score = document.createElement("span");
+    score.textContent = percent.format(item.probability_pct) + "%";
+    const bar = document.createElement("progress");
+    bar.max = 100;
+    bar.value = item.probability_pct;
+    bar.setAttribute("aria-label", item.label + " model probability");
+    row.append(label, score);
+    element.append(row, bar);
+    list.append(element);
+  }
+  const heatmap = find("heatmap");
+  const hasOverlay = data.gradcam_data_url?.startsWith("data:image/png;base64,");
+  find("overlay").hidden = !data.gradcam_requested;
+  heatmap.hidden = !hasOverlay;
+  if (hasOverlay) heatmap.src = data.gradcam_data_url;
+  find("cam-note").textContent = hasOverlay
+    ? "Warmer areas contributed more to the selected class score. The overlay cannot establish a tumor’s location or extent."
+    : "No positive Grad-CAM signal was available for this prediction.";
+  empty.hidden = true;
+  results.hidden = false;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (button.disabled) return;
+  busy = true;
+  showError();
+  resetResults("Analyzing the selected image…");
+  const body = new FormData();
+  body.append("image", currentFile);
+  body.append("gradcam", cam.checked ? "1" : "0");
+  updateButton();
+  try {
+    const response = await fetch(form.action, { method: "POST", body, signal: AbortSignal.timeout(60000) });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      const fallback = response.status === 413 ? "Upload one image up to 8 MiB." : "Analysis failed. Try again.";
+      showError(data.error || fallback);
+      resetResults("No results available. Try analyzing the image again.");
+    } else {
+      renderResults(await response.json());
+    }
+  } catch (error) {
+    showError(error.name === "TimeoutError" ? "Analysis timed out. Try again." : "Could not complete analysis. Check the server and try again.");
+    resetResults("No results available. Try analyzing the image again.");
+  } finally {
+    busy = false;
+    updateButton();
+  }
+});
+</script>
+</body>
+</html>
